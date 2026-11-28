@@ -1,0 +1,245 @@
+/* Household book. Paper cashbook for one shared month.
+   Reading: a household cashbook, ink on warm paper, one copper figure.
+   Dial: ENERGY 2 / RHYTHM 2 / MOTION 1.
+   Palette: paper #f3eee4, ink #241c15, forest #1b3a2f, copper #8d3b1c on the
+   left-to-spend figure and the single commit button. Forest is the band and
+   the bars because the book is a record, not a warning. Copper is the number
+   the household acts on.
+   Type: Palatino for the household name and the big figure (a ledger, not a
+   product site). Segoe UI / Helvetica for rows so the cents scan.
+   Motif: a double rule on headings, the line a cashbook draws under a title.
+   Radius stays at 2px on fields only. Shadow is not used. Motion is hover only. */
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { color-scheme: light; }
+body {
+  margin: 0;
+  background: #f3eee4;
+  color: #241c15;
+  font-family: "Segoe UI", "Avenir Next", "Helvetica Neue", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+h1, h2, .brand, .figure, .jar-figure {
+  font-family: Palatino, "Palatino Linotype", "Iowan Old Style", Georgia, serif;
+}
+:focus-visible {
+  outline: 2px solid #1b3a2f;
+  outline-offset: 2px;
+}
+.skip {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  background: #f3eee4;
+  color: #241c15;
+  padding: 0.5rem 0.75rem;
+  z-index: 4;
+}
+.skip:focus { top: 0.5rem; }
+
+.mast {
+  background: #1b3a2f;
+  color: #f3eee4;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  padding: 0.9rem 1.4rem 0.75rem;
+}
+.mast :focus-visible { outline-color: #f3eee4; }
+.mast-id { min-width: 0; }
+.brand { margin: 0; font-size: 0.95rem; }
+h1 { margin: 0.1rem 0 0; font-size: clamp(1.8rem, 3vw, 2.5rem); font-weight: 600; line-height: 1; }
+.month-label { margin: 0.2rem 0 0; font-size: 1rem; }
+.nav-top { display: flex; flex-wrap: wrap; gap: 0.15rem 0.25rem; }
+.nav-top a, .nav-bottom a {
+  color: #f3eee4;
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.6rem;
+}
+.nav-top a[aria-current="page"], .nav-bottom a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.35rem;
+  text-decoration-thickness: 2px;
+}
+.nav-bottom { display: none; }
+
+.notice {
+  max-width: 68rem;
+  margin: 0.75rem auto 0;
+  padding: 0.55rem 1.25rem;
+  color: #8e2a22;
+  border-top: 4px double #8e2a22;
+}
+
+main {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0.85rem 1.3rem 0.7rem;
+}
+
+h2 {
+  margin: 0 0 0.45rem;
+  padding-top: 0.28rem;
+  border-top: 4px double #241c15;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.lede, .story { margin: 0 0 0.5rem; max-width: 42rem; }
+.kicker { margin: 0; font-size: 0.95rem; }
+.figure {
+  margin: 0.15rem 0 0.3rem;
+  color: #8d3b1c;
+  font-size: clamp(3rem, 6vw, 4.4rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.figure.over { color: #8e2a22; }
+.aside, .used { margin: 0.25rem 0 0.7rem; color: #4e4338; }
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 0.1rem 0 0.45rem;
+}
+.facts div { min-width: 0; }
+.facts dt { font-size: 0.86rem; color: #4e4338; }
+.facts dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 650; }
+.jumps { display: flex; flex-wrap: wrap; gap: 0.2rem 1rem; margin: 0.4rem 0 0; }
+.jumps a, .text-link {
+  color: #1b3a2f;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.month-grid {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+  gap: 1.5rem 2.25rem;
+  align-items: start;
+}
+.env-list, .lines, .plan-list, .bills { list-style: none; margin: 0; padding: 0; }
+.envelope {
+  display: grid;
+  grid-template-columns: 6.4rem minmax(0, 1fr) 10.2rem;
+  gap: 0.08rem 0.55rem;
+  align-items: center;
+  padding: 0.12rem 0 0.16rem;
+  border-bottom: 1px solid #d9d0c2;
+}
+.envelope.is-savings { margin-top: 0.45rem; border-top: 4px double #241c15; padding-top: 0.45rem; }
+.env-name { font-weight: 650; }
+.env-mid, .env-left, .amt, .result { font-variant-numeric: tabular-nums; }
+.env-left, .amt { text-align: right; }
+.envelope.over .env-left { color: #8e2a22; }
+.bar { width: 100%; height: 6px; display: block; grid-column: 1 / -1; }
+.bar .track { fill: #e4dccb; }
+.bar .fill { fill: #1b3a2f; }
+.bar .over { fill: #8e2a22; }
+
+.panel { margin: 0 0 1.35rem; }
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.65rem 0.75rem;
+  align-items: end;
+}
+label { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.95rem; min-width: 0; }
+input, select {
+  font: inherit;
+  color: #241c15;
+  background: #fffdf8;
+  border: 1px solid #4e4338;
+  border-radius: 2px;
+  min-height: 44px;
+  padding: 0.35rem 0.5rem;
+  width: 100%;
+}
+button {
+  font: inherit;
+  color: #241c15;
+  background: #f3eee4;
+  border: 1px solid #241c15;
+  border-radius: 2px;
+  min-height: 44px;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+button.primary { background: #8d3b1c; color: #f3eee4; border-color: #8d3b1c; }
+button:hover { background: #e7e0d2; }
+button.primary:hover { background: #732f16; }
+.form-row { display: flex; flex-wrap: wrap; gap: 0.6rem 0.9rem; align-items: center; margin-top: 0.75rem; }
+.form-error { color: #8e2a22; min-height: 1.3em; margin: 0.45rem 0 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 0.65rem 0.75rem; align-items: end; margin: 0.4rem 0; }
+.filters label { flex: 1 1 12rem; }
+.result { margin: 0.2rem 0 0.4rem; font-weight: 650; }
+.line {
+  display: grid;
+  grid-template-columns: 5.2rem minmax(8rem, 1.3fr) 7rem minmax(6rem, 1fr) 6rem auto;
+  gap: 0.25rem 0.7rem;
+  align-items: center;
+  padding: 0.22rem 0;
+  border-bottom: 1px solid #d9d0c2;
+}
+.line.is-editing { background: #e7e0d2; margin: 0 -0.4rem; padding-left: 0.4rem; padding-right: 0.4rem; }
+.line-actions { display: flex; flex-wrap: wrap; gap: 0.35rem 0.7rem; align-items: center; }
+.confirm-copy { color: #8e2a22; }
+.empty { margin: 0.4rem 0 0.8rem; padding-top: 0.4rem; border-top: 4px double #241c15; }
+.assign { font-variant-numeric: tabular-nums; }
+.plan-row, .bill {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1.2fr) minmax(6rem, 0.8fr) minmax(8rem, 1fr) auto;
+  gap: 0.45rem 0.7rem;
+  align-items: end;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid #d9d0c2;
+}
+.bill { align-items: center; }
+.bill strong { display: block; }
+.bill-meta { font-variant-numeric: tabular-nums; }
+.confirm-box { display: flex; flex-wrap: wrap; gap: 0.6rem 0.9rem; align-items: center; }
+.jars { display: grid; gap: 0.35rem; }
+.jar { padding-bottom: 0.15rem; }
+.jar-main { margin-bottom: 0.1rem; }
+.jar-figure { margin: 0.1rem 0 0.25rem; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.jar-figure span { font-family: "Segoe UI", "Avenir Next", "Helvetica Neue", sans-serif; font-size: 1rem; color: #4e4338; }
+.jar-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
+.jar .bar { margin: 0.2rem 0 0.45rem; }
+
+@media (max-width: 760px) {
+  .mast { display: block; padding: 0.85rem 0.9rem 0.7rem; }
+  .nav-top { display: none; }
+  .nav-bottom {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    background: #1b3a2f;
+  }
+  .nav-bottom :focus-visible { outline-color: #f3eee4; }
+  .nav-bottom a { flex: 1; justify-content: center; padding: 0.35rem 0.15rem; font-size: 0.92rem; }
+  body { padding-bottom: 56px; }
+  main { padding: 0.9rem 0.85rem 1.4rem; }
+  .month-grid, .jar-pair { grid-template-columns: 1fr; }
+  .facts { gap: 0.35rem; }
+  .fields { grid-template-columns: 1fr; }
+  .envelopes { margin-top: 1.15rem; }
+  .envelope {
+    grid-template-columns: 1fr auto;
+    padding: 0.28rem 0 0.2rem;
+  }
+  .env-mid { display: none; }
+  .env-left { font-weight: 650; }
+  .line, .plan-row, .bill { grid-template-columns: 1fr auto; }
+  .line .cat, .line .note, .line .line-actions, .bill .line-actions { grid-column: 1 / -1; }
+  .figure { font-size: 3.1rem; }
+}
