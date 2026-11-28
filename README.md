@@ -1,5 +1,13 @@
-# mf-household-budget
+# North Elm household book
 
-Public repository for a [make.fun](https://make.fun/bounty/best-household-budget-site-20261126-1457) entry: Make the best household budget site.
+A static household budget for November 2026. Open it from `app/` with no build and no network:
 
-Licensed under the MIT License. The Cursor cloud agent session that builds the entry must author the program files in this repository.
+```sh
+node serve.ts
+```
+
+Then visit http://localhost:8080. The sample month (North Elm: plan, ledger, bills, and jars) is in the page. Edits stay in this browser. Plan has "Restore the November sample".
+
+`main.ts` copies `app/` and `screenshots/` and writes `dossier.json` for the make.fun hand-in. Set `MAKEFUN_OUTPUT_DIR` when you are not running in the grader.
+
+MIT License.
