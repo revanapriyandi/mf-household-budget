@@ -1,0 +1,6 @@
+[
+  { "file": "1-month.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "2-ledger.jpg", "path": "#/ledger?cat=groceries&flow=out", "viewport": { "width": 800, "height": 640 } },
+  { "file": "3-plan.jpg", "path": "#/plan", "viewport": { "width": 800, "height": 680 } },
+  { "file": "4-phone.jpg", "path": "#/", "viewport": { "width": 390, "height": 844 } }
+]
