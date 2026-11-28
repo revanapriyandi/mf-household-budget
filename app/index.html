@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e4636">
+<title>Hearthbook</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#book">Skip to the book</a>
+<div class="binding" aria-hidden="true"></div>
+<div class="sheet">
+<header class="mast">
+  <a class="mark" href="#/">Hearthbook</a>
+  <p id="household-name" class="who">Adeyemi household</p>
+  <nav id="nav" aria-label="Sections">
+    <a href="#/" data-route="/">Month</a>
+    <a href="#/plan" data-route="/plan">Plan</a>
+    <a href="#/ledger" data-route="/ledger">Ledger</a>
+    <a href="#/bills" data-route="/bills">Bills</a>
+    <a href="#/goals" data-route="/goals">Goals</a>
+  </nav>
+</header>
+<main id="book" tabindex="-1"></main>
+<footer class="colophon">
+  <p>Sample book for November 2026. Changes stay in this browser.</p>
+  <button type="button" class="quiet" id="restore-sample">Restore the November sample</button>
+</footer>
+</div>
+<noscript><p class="noscript">Hearthbook keeps the month in this page. Turn on JavaScript to use the book.</p></noscript>
+</body>
+</html>
